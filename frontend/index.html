@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Snake Game - Qiskit Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚛️ Quantum Snake Game</h1>
+            <p class="subtitle">Powered by Qiskit Quantum Computing</p>
+            <div class="difficulty-selector">
+                <label>Difficulty:</label>
+                <select id="difficulty-select">
+                    <option value="1">Easy</option>
+                    <option value="2">Medium</option>
+                    <option value="3">Hard</option>
+                    <option value="4">Expert</option>
+                    <option value="5">Quantum Master</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <div class="sidebar">
+                <div class="info-panel">
+                    <h2>⚛️ Quantum State</h2>
+                    <div class="stat">
+                        <label>Entropy:</label>
+                        <span id="entropy">0.00</span>
+                    </div>
+                    <div class="stat">
+                        <label>Superposition:</label>
+                        <span id="superposition">Measured</span>
+                    </div>
+                    <div class="stat">
+                        <label>Active Gates:</label>
+                        <span id="active-gates">None</span>
+                    </div>
+                    <div class="stat">
+                        <label>Difficulty:</label>
+                        <span id="current-difficulty">Easy</span>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h2>📊 Score</h2>
+                    <div class="stat">
+                        <label>Base Score:</label>
+                        <span id="base-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Expected Score:</label>
+                        <span id="expected-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Length:</label>
+                        <span id="snake-length">3</span>
+                    </div>
+                    <div class="stat">
+                        <label>Gates Collected:</label>
+                        <span id="gates-collected">0</span>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h2>🎮 Controls</h2>
+                    <div class="controls-info">
+                        <p><strong>Arrow Keys:</strong> Move Snake</p>
+                        <p><strong>Space:</strong> Measure/Collapse</p>
+                        <p><strong>R:</strong> Reset Game</p>
+                        <p><strong>H:</strong> Show/Hide Rules</p>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h2>⚡ Quantum Gates</h2>
+                    <div class="gates-info" id="gates-info">
+                        <div class="gate-item">
+                            <span class="gate-symbol" style="color: #00ff00;">H</span>
+                            <span class="gate-name">Hadamard</span>
+                        </div>
+                        <div class="gate-item">
+                            <span class="gate-symbol" style="color: #ff0000;">X</span>
+                            <span class="gate-name">Pauli-X</span>
+                        </div>
+                        <div class="gate-item">
+                            <span class="gate-symbol" style="color: #0000ff;">Z</span>
+                            <span class="gate-name">Pauli-Z</span>
+                        </div>
+                        <div class="gate-item">
+                            <span class="gate-symbol" style="color: #ff00ff;">⊕</span>
+                            <span class="gate-name">CNOT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h2>📖 Rules</h2>
+                    <button id="rules-toggle" class="rules-btn">Show Rules</button>
+                    <div id="rules-content" class="rules-content hidden">
+                        <h3>Game Rules</h3>
+                        <ol class="rules-list">
+                            <li><strong>Superposition:</strong> Snake exists in multiple positions until measured. Higher entropy = higher score potential.</li>
+                            <li><strong>Measurement:</strong> Collapse occurs on wall collision, eating food, or manual trigger (Space).</li>
+                            <li><strong>Entangled Food:</strong> Food spawns in pairs. Eating one may cause the other to vanish instantly.</li>
+                            <li><strong>Quantum Gates:</strong> Collect gates for strategic advantages. Each gate has limited uses.</li>
+                            <li><strong>Collision:</strong> Hitting your own body ends the game. Walls wrap around.</li>
+                            <li><strong>Scoring:</strong> Score = Base + Length Bonus + Superposition Bonus (entropy × 20)</li>
+                        </ol>
+                        
+                        <h3>Gate Effects</h3>
+                        <ul class="gate-rules-list">
+                            <li><strong>H (Hadamard):</strong> Amplifies superposition. Snake exists in more positions simultaneously.</li>
+                            <li><strong>X (Pauli-X):</strong> Quantum bit flip. Reverses direction and inverts quantum state.</li>
+                            <li><strong>Z (Pauli-Z):</strong> Phase shift. Grants temporary invulnerability through quantum tunneling.</li>
+                            <li><strong>CNOT:</strong> Creates entanglement. Body segments follow head quantum state.</li>
+                            <li><strong>Y (Pauli-Y):</strong> Complex rotation. Teleports snake to quantum superposition.</li>
+                            <li><strong>S Gate:</strong> Time dilation. Slows movement but increases precision.</li>
+                            <li><strong>T Gate:</strong> Entropy boost. Increases superposition potential for higher scores.</li>
+                        </ul>
+                        
+                        <h3>Difficulty Levels</h3>
+                        <ul class="difficulty-rules-list">
+                            <li><strong>Easy:</strong> Basic gates (H, X). Slower AI. More food.</li>
+                            <li><strong>Medium:</strong> Adds Z and CNOT gates. Moderate AI speed.</li>
+                            <li><strong>Hard:</strong> All gates available. Faster AI. Less food.</li>
+                            <li><strong>Expert:</strong> Advanced gates spawn more frequently. Aggressive AI.</li>
+                            <li><strong>Quantum Master:</strong> Maximum difficulty. All gates, fast AI, strategic gameplay required.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div id="game-over" class="overlay hidden">
+                    <div class="game-over-content">
+                        <h2>⚛️ Quantum Collapse</h2>
+                        <p class="game-over-subtitle">Game Over</p>
+                        <p>Final Score: <span id="final-score">0</span></p>
+                        <p class="final-stats">
+                            <span>Length: <span id="final-length">0</span></span>
+                            <span>Gates: <span id="final-gates">0</span></span>
+                        </p>
+                        <button id="restart-btn">Play Again</button>
+                    </div>
+                </div>
+                <canvas id="game-canvas"></canvas>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Built with Qiskit | Real Quantum Computation | Academic Demo</p>
+        </div>
+    </div>
+
+    <script src="shared/constants.js"></script>
+    <script src="shared/probability.js"></script>
+    <script src="quantum_api.js"></script>
+    <script src="animations.js"></script>
+    <script src="renderer.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
